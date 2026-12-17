@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard | EventSphere AI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <a class="logo" href="index.html">EventSphere <span>AI</span></a>
+  <div>
+    <a href="index.html">Home</a>
+    <a href="login.html">Login</a>
+    <a href="events.html">Events</a>
+    <a href="booking.html">Booking</a>
+    <a href="dashboard.html">Dashboard</a>
+  </div>
+</nav>
+<main>
+<h2>Organiser Dashboard</h2>
+<div id="stats" class="grid"></div>
+<h2>Demand Forecast</h2>
+<div id="demand" class="box wide"></div>
+<h2>Bookings</h2>
+<div class="box wide"><table><thead><tr><th>Ticket</th><th>Name</th><th>Event</th><th>Qty</th><th>Amount</th><th>Risk</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
+<h2>Feedback Sentiment</h2>
+<form id="fbForm" class="box">
+  <label>Write feedback <textarea id="fb" rows="3" required></textarea></label>
+  <button class="btn">Analyse</button>
+  <p id="mood" class="price"></p>
+</form>
+<button class="btn light" id="reset">Clear demo data</button>
+</main>
+<footer>EventSphere AI &middot; TYBSc IT Semester V Project (demo)</footer>
+<script src="script.js"></script>
+<script>
+var bookings = load("bookings", []);
+var tickets = 0, revenue = 0;
+bookings.forEach(function (b) { tickets += b.qty; revenue += b.total; });
+document.getElementById("stats").innerHTML =
+  [["Bookings", bookings.length], ["Tickets", tickets], ["Revenue", "Rs. " + revenue]].map(function (s) {
+    return "<div class=\"card\"><p>" + s[0] + "</p><p class=\"price\">" + s[1] + "</p></div>";
+  }).join("");
+ 
+// DEMAND FORECAST: based on the percentage of seats already sold
+document.getElementById("demand").innerHTML = EVENTS.map(function (ev) {
+  var pct = Math.round((ev.seats - seatsLeft(ev)) / ev.seats * 100);
+  var level = pct > 80 ? "High" : pct > 50 ? "Medium" : "Low";
+  return "<p>" + ev.name + " - " + pct + "% sold, " + level + " demand</p><div class=\"bar\"><div style=\"width:" + pct + "%\"></div></div>";
+}).join("");
+ 
+document.getElementById("rows").innerHTML = bookings.map(function (b) {
+  return "<tr><td>" + b.ticket + "</td><td>" + clean(b.name) + "</td><td>" + b.event + "</td><td>" + b.qty + "</td><td>" + b.total + "</td><td>" + b.risk + "</td><td>" + b.status + "</td></tr>";
+}).join("") || "<tr><td colspan=\"7\">No bookings yet</td></tr>";
+ 
+document.getElementById("fbForm").onsubmit = function (e) {
+  e.preventDefault();
+  document.getElementById("mood").textContent = "Sentiment: " + sentiment(val("fb"));
+};
+document.getElementById("reset").onclick = function () {
+  localStorage.removeItem("bookings");
+  location.reload();
+};
+</script>
+</body>
+</html>

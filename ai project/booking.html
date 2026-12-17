@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Booking | EventSphere AI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <a class="logo" href="index.html">EventSphere <span>AI</span></a>
+  <div>
+    <a href="index.html">Home</a>
+    <a href="login.html">Login</a>
+    <a href="events.html">Events</a>
+    <a href="booking.html">Booking</a>
+    <a href="dashboard.html">Dashboard</a>
+  </div>
+</nav>
+<main>
+<form id="bookForm" class="box">
+  <h2>Book Tickets</h2>
+  <label>Event <select id="event"></select></label>
+  <label>Number of tickets (1 to 10) <input id="qty" type="number" min="1" max="10" value="1" required></label>
+  <p id="total" class="price"></p>
+  <button class="btn">Confirm Booking</button>
+</form>
+<div id="result"></div>
+</main>
+<footer>EventSphere AI &middot; TYBSc IT Semester V Project (demo)</footer>
+<script src="script.js"></script>
+<script>
+var user = load("user", null);
+if (!user) location.href = "login.html";
+ 
+var select = document.getElementById("event");
+EVENTS.forEach(function (ev) { select.add(new Option(ev.name, ev.id)); });
+var chosen = location.search.split("=")[1];
+if (chosen) select.value = chosen;
+ 
+function current() { return EVENTS.find(function (ev) { return ev.id == select.value; }); }
+function showTotal() {
+  document.getElementById("total").textContent = "Total: Rs. " + price(current()) * val("qty");
+}
+select.onchange = showTotal;
+document.getElementById("qty").oninput = showTotal;
+showTotal();
+ 
+document.getElementById("bookForm").onsubmit = function (e) {
+  e.preventDefault();
+  var ev = current(), qty = Number(val("qty")), box = document.getElementById("result");
+  if (qty > seatsLeft(ev)) { box.innerHTML = "<div class=\"box bad\">Not enough seats.</div>"; return; }
+ 
+  var risk = fraudScore(user, ev, qty);
+  if (risk >= 60) {
+    box.innerHTML = "<div class=\"box bad\"><h3>Booking Blocked</h3><p>Fraud risk score: " + risk + "/100</p></div>";
+    return;
+  }
+  var booking = {
+    ticket: "ES-" + Date.now().toString().slice(-6), eventId: ev.id, event: ev.name,
+    email: user.email, name: user.name, qty: qty, total: price(ev) * qty,
+    risk: risk, status: risk >= 30 ? "Under Review" : "Confirmed", time: Date.now()
+  };
+  var all = load("bookings", []);
+  all.push(booking);
+  save("bookings", all);
+  box.innerHTML = "<div class=\"box ticket\"><h3>Ticket " + booking.status + "</h3><p><b>" + booking.ticket + "</b></p><p>" +
+    ev.name + "<br>" + ev.date + ", " + ev.venue + "<br>" + clean(user.name) + " &middot; " + qty + " ticket(s) &middot; Rs. " + booking.total +
+    "</p><p>Fraud risk score: " + risk + "/100</p></div>";
+  showTotal();
+};
+</script>
+</body>
+</html>

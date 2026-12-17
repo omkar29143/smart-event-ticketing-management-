@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Events | EventSphere AI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <a class="logo" href="index.html">EventSphere <span>AI</span></a>
+  <div>
+    <a href="index.html">Home</a>
+    <a href="login.html">Login</a>
+    <a href="events.html">Events</a>
+    <a href="booking.html">Booking</a>
+    <a href="dashboard.html">Dashboard</a>
+  </div>
+</nav>
+<main>
+<h2 id="welcome">Upcoming Events</h2>
+<p class="note">Events matching your interest are shown first.</p>
+<div id="list" class="grid"></div>
+</main>
+<footer>EventSphere AI &middot; TYBSc IT Semester V Project (demo)</footer>
+<script src="script.js"></script>
+<script>
+// RECOMMENDATION: events matching the user interest come first
+var user = load("user", null);
+if (user) document.getElementById("welcome").textContent = "Recommended for you, " + user.name;
+var sorted = EVENTS.slice().sort(function (a, b) {
+  return score(b, user) - score(a, user);
+});
+document.getElementById("list").innerHTML = sorted.map(function (ev) {
+  var tag = user && ev.category === user.interest ? "<span class=\"tag\">Recommended</span>" : "";
+  return "<div class=\"card\">" + tag + "<h3>" + ev.name + "</h3><p>" + ev.category + " &middot; " + ev.date + "<br>" + ev.venue +
+    "</p><p class=\"price\">Rs. " + price(ev) + "</p><p>" + seatsLeft(ev) + " seats left</p>" +
+    "<a class=\"btn\" href=\"booking.html?event=" + ev.id + "\">Book Now</a></div>";
+}).join("");
+</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Segoe UI", Arial, sans-serif; background: #f4f5fb; color: #222; }
+nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding: 16px 6%; background: #1e1b4b; }
+nav a { color: #fff; text-decoration: none; margin-left: 18px; }
+nav a:hover { color: #fbbf24; }
+nav .logo { margin: 0; font-size: 20px; font-weight: bold; }
+.logo span { color: #fbbf24; }
+main { max-width: 1050px; margin: auto; padding: 30px 20px; min-height: 80vh; }
+h2 { margin: 24px 0 14px; }
+.hero { text-align: center; padding: 60px 20px; border-radius: 16px; color: #fff; background: linear-gradient(135deg, #4f46e5, #9333ea); }
+.hero h1 { font-size: 34px; }
+.hero p { margin: 14px 0 24px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
+.card, .box { background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+.card p { margin: 8px 0; }
+.box { max-width: 440px; margin: 20px auto; }
+.box.wide { max-width: none; overflow-x: auto; }
+label { display: block; margin: 12px 0; }
+input, select, textarea { width: 100%; padding: 10px; margin-top: 4px; border: 1px solid #ccc; border-radius: 8px; font: inherit; }
+.btn { display: inline-block; background: #4f46e5; color: #fff; border: 0; padding: 10px 20px; border-radius: 8px; cursor: pointer; text-decoration: none; font-size: 15px; }
+.btn.light { background: #fff; color: #4f46e5; border: 1px solid #4f46e5; }
+.price { font-size: 22px; font-weight: bold; color: #4f46e5; }
+.tag { background: #fbbf24; padding: 3px 9px; border-radius: 20px; font-size: 12px; }
+.note { color: #666; margin-bottom: 14px; }
+.ticket { border: 2px dashed #16a34a; text-align: center; }
+.bad { border: 2px solid #dc2626; text-align: center; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 9px; border-bottom: 1px solid #eee; text-align: left; }
+.bar { background: #e5e7eb; border-radius: 8px; height: 12px; margin: 5px 0 16px; }
+.bar div { background: #4f46e5; height: 12px; border-radius: 8px; }
+footer { text-align: center; padding: 18px; color: #777; }
+#chatBtn { position: fixed; right: 20px; bottom: 20px; }
+#chat { position: fixed; right: 20px; bottom: 72px; width: 290px; background: #fff; padding: 14px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,.25); }
+#chat[hidden] { display: none; }
+#log { height: 200px; overflow-y: auto; margin: 10px 0; font-size: 14px; }
+#log p { margin-bottom: 6px; }
+#chatForm { display: flex; gap: 6px; }
+#chatForm input { margin: 0; }

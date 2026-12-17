@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login | EventSphere AI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <a class="logo" href="index.html">EventSphere <span>AI</span></a>
+  <div>
+    <a href="index.html">Home</a>
+    <a href="login.html">Login</a>
+    <a href="events.html">Events</a>
+    <a href="booking.html">Booking</a>
+    <a href="dashboard.html">Dashboard</a>
+  </div>
+</nav>
+<main>
+<form id="loginForm" class="box">
+  <h2>Login</h2>
+  <label>Name <input id="name" required></label>
+  <label>Email <input id="email" type="email" required></label>
+  <label>Password (6 or more characters) <input id="password" type="password" minlength="6" required></label>
+  <label>Your interest
+    <select id="interest"><option>Technology</option><option>Music</option><option>Sports</option><option>Business</option></select>
+  </label>
+  <button class="btn">Login</button>
+</form>
+</main>
+<footer>EventSphere AI &middot; TYBSc IT Semester V Project (demo)</footer>
+<script src="script.js"></script>
+<script>
+// Save the user (not the password) and open the Events page
+document.getElementById("loginForm").onsubmit = function (e) {
+  e.preventDefault();
+  save("user", { name: val("name"), email: val("email"), interest: val("interest") });
+  location.href = "events.html";
+};
+</script>
+</body>
+</html>
